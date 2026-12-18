@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrainSpark Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="brandButton" aria-label="Return to quiz menu">
+        <span class="brand-mark" aria-hidden="true">
+          <span>?</span>
+        </span>
+        <span>BrainSpark</span>
+      </button>
+
+      <div class="header-actions">
+        <button class="icon-button" id="soundButton" aria-label="Mute sound" title="Mute sound">
+          <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Z"></path>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"></path>
+          </svg>
+          <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Z"></path>
+            <path d="m16 9 5 5M21 9l-5 5"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="screen active" id="menuScreen" aria-labelledby="menuTitle">
+      <div class="hero">
+        <div class="eyebrow"><span></span> GENERAL KNOWLEDGE</div>
+        <h1 id="menuTitle">How sharp is<br>your knowledge?</h1>
+        <p>Race the clock, build your streak, and find out how much you really know.</p>
+
+        <div class="menu-stats">
+          <div class="stat">
+            <strong id="bestScore">—</strong>
+            <span>BEST SCORE</span>
+          </div>
+          <div class="stat">
+            <strong id="gamesPlayed">0</strong>
+            <span>GAMES</span>
+          </div>
+          <div class="stat">
+            <strong id="bestStreak">0</strong>
+            <span>BEST STREAK</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-card menu-card">
+        <div class="card-heading">
+          <div>
+            <span class="card-kicker">QUICK PLAY</span>
+            <h2>10 random questions</h2>
+          </div>
+          <div class="question-count">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <span>15 sec</span>
+          </div>
+        </div>
+
+        <div class="category-grid" id="categoryGrid">
+          <button class="category-chip active" data-category="Mixed">Mixed</button>
+          <button class="category-chip" data-category="Science">Science</button>
+          <button class="category-chip" data-category="History">History</button>
+          <button class="category-chip" data-category="Geography">Geography</button>
+          <button class="category-chip" data-category="Arts">Arts</button>
+          <button class="category-chip" data-category="Sports">Sports</button>
+        </div>
+
+        <button class="primary-button" id="startButton">
+          <span>Start quiz</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen" id="gameScreen" aria-live="polite">
+      <div class="game-meta">
+        <div class="progress-copy">
+          <span id="questionNumber">Question 1 of 10</span>
+          <span id="categoryName">Mixed</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="quiz-card game-card">
+        <div class="game-status">
+          <div class="timer-ring" id="timerRing" style="--progress: 360deg">
+            <div class="timer-inner">
+              <strong id="timerValue">15</strong>
+              <span>SEC</span>
+            </div>
+          </div>
+          <div class="streak-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5c.5 3-1.5 4.5-3 6.5-1.5 2-2.5 4-1 7 1.5-1 2-2.5 2-4 2.5 1.5 4 4 3 7 3-1.5 5-4.5 5-8 0-3-2-6-6-8.5Z"></path></svg>
+            <div><strong id="streakValue">0</strong><span>STREAK</span></div>
+          </div>
+        </div>
+
+        <h2 id="questionText">Question text</h2>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="game-footer">
+          <button class="utility-button" id="fiftyButton">
+            <span class="utility-icon">50</span>
+            <span>50:50</span>
+          </button>
+          <button class="utility-button" id="hintButton">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8.5 14.5C7 13.2 6 11.4 6 9.5a6 6 0 1 1 12 0c0 1.9-1 3.7-2.5 5-.6.5-.9 1.2-.9 2h-5.2c0-.8-.3-1.5-.9-2Z"></path></svg>
+            <span>Hint</span>
+          </button>
+          <div class="score-copy"><span>SCORE</span><strong id="liveScore">0</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="resultScreen" aria-labelledby="resultTitle">
+      <div class="result-card quiz-card">
+        <div class="result-badge" id="resultBadge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 2Z"></path></svg>
+        </div>
+        <span class="card-kicker" id="resultKicker">QUIZ COMPLETE</span>
+        <h1 id="resultTitle">Nice work!</h1>
+        <p id="resultMessage">You showed some serious brainpower.</p>
+
+        <div class="result-score">
+          <strong id="finalScore">0</strong>
+          <span>OUT OF 100</span>
+        </div>
+
+        <div class="result-stats">
+          <div><strong id="correctCount">0/10</strong><span>CORRECT</span></div>
+          <div><strong id="finalStreak">0</strong><span>BEST STREAK</span></div>
+          <div><strong id="accuracy">0%</strong><span>ACCURACY</span></div>
+        </div>
+
+        <button class="primary-button" id="playAgainButton">
+          <span>Play again</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"></path></svg>
+        </button>
+        <button class="text-button" id="menuButton">Back to menu</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
